@@ -3,7 +3,15 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title></title>
+    <title>Skycast | Live Weather</title>
+
+    <!-- ? Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
 
     <!-- ? Font Awesome -->
     <link rel="stylesheet" href="css/all.min.css" />
@@ -14,7 +22,300 @@
     <!-- ! Styles.css -->
     <link rel="stylesheet" href="css/styles.css" />
   </head>
-  <body>
+  <body data-mood="night" class="min-h-screen text-slate-100 antialiased">
+    <!-- Animated sky (mood changes with the weather condition) -->
+    <div class="sky" aria-hidden="true">
+      <span class="blob blob-1"></span>
+      <span class="blob blob-2"></span>
+      <span class="blob blob-3"></span>
+      <div class="rain"></div>
+    </div>
+
+    <main class="relative z-10 mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:py-10">
+      <!-- ===== Header + live search ===== -->
+      <header
+        class="reveal flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"
+        style="--i: 0"
+      >
+        <a
+          href="./"
+          class="brand flex items-center gap-3 text-2xl font-semibold tracking-tight"
+        >
+          <span class="brand-mark"><i class="fa-solid fa-cloud-sun"></i></span>
+          Skycast
+        </a>
+
+        <div class="search relative w-full sm:max-w-md" id="searchBox">
+          <label for="searchInput" class="sr-only">Search for a city</label>
+          <i
+            class="fa-solid fa-magnifying-glass search-icon"
+            aria-hidden="true"
+          ></i>
+          <input
+            id="searchInput"
+            type="search"
+            autocomplete="off"
+            placeholder="Search any city..."
+            role="combobox"
+            aria-expanded="false"
+            aria-controls="suggestions"
+            class="search-input w-full rounded-full py-3.5 pr-12 pl-12 text-base"
+          />
+          <button
+            id="clearBtn"
+            type="button"
+            class="clear-btn"
+            aria-label="Clear search"
+          >
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+
+          <ul id="suggestions" role="listbox" class="suggestions glass">
+            <li role="option">
+              <button type="button" class="suggestion">
+                <i class="fa-solid fa-location-dot"></i>
+                <span>London <small>England, United Kingdom</small></span>
+              </button>
+            </li>
+            <li role="option">
+              <button type="button" class="suggestion">
+                <i class="fa-solid fa-location-dot"></i>
+                <span
+                  >Londonderry
+                  <small>Northern Ireland, United Kingdom</small></span
+                >
+              </button>
+            </li>
+            <li role="option">
+              <button type="button" class="suggestion">
+                <i class="fa-solid fa-location-dot"></i>
+                <span>London <small>Ontario, Canada</small></span>
+              </button>
+            </li>
+          </ul>
+        </div>
+      </header>
+
+      <!-- Error message (shown when the city is not found) -->
+      <p id="errorBox" class="error-box" role="alert">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+        <span id="errorText">City not found. Try another name.</span>
+      </p>
+
+      <!-- ===== Current weather + details ===== -->
+      <section
+        id="current"
+        class="mt-6 grid gap-5 lg:grid-cols-5"
+        aria-label="Current weather"
+      >
+        <!-- Hero card -->
+        <article class="hero glass reveal lg:col-span-3" style="--i: 1">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <h1
+                class="flex items-center gap-2 text-3xl font-semibold sm:text-4xl"
+              >
+                <i class="fa-solid fa-location-dot text-lg opacity-70"></i>
+                <span id="cityName" class="sk">London</span>
+              </h1>
+              <p id="countryName" class="sk mt-1 opacity-70">United Kingdom</p>
+            </div>
+            <p id="localTime" class="chip sk">
+              <i class="fa-regular fa-clock"></i> Sat, 28 Nov · 21:15
+            </p>
+          </div>
+
+          <div class="mt-6 flex flex-wrap items-center justify-between gap-6">
+            <div>
+              <p class="temp-now">
+                <span id="tempNow" class="sk">10.5</span><sup>°C</sup>
+              </p>
+              <p id="conditionText" class="sk mt-2 text-xl font-medium">
+                Light drizzle
+              </p>
+              <p class="mt-1 opacity-70">
+                Feels like
+                <span id="feelsLike" class="font-semibold">7.9°C</span>
+              </p>
+            </div>
+
+            <div class="icon-stage">
+              <span class="orb"></span>
+              <img
+                id="conditionIcon"
+                class="float-icon"
+                src="https://cdn.weatherapi.com/weather/64x64/night/266.png"
+                alt="Light drizzle"
+                width="64"
+                height="64"
+              />
+            </div>
+          </div>
+
+          <div class="mt-6 flex flex-wrap gap-3">
+            <span class="chip"
+              ><i class="fa-solid fa-arrow-up"></i>
+              <span id="maxTemp">10.5°</span></span
+            >
+            <span class="chip"
+              ><i class="fa-solid fa-arrow-down"></i>
+              <span id="minTemp">5.3°</span></span
+            >
+            <span class="chip"
+              ><i class="fa-solid fa-umbrella"></i>
+              <span id="rainChance">88%</span> chance of rain</span
+            >
+          </div>
+        </article>
+
+        <!-- Stat tiles -->
+        <div class="grid grid-cols-2 gap-4 lg:col-span-2">
+          <article class="tile glass reveal" style="--i: 2">
+            <p class="tile-label">
+              <i class="fa-solid fa-droplet"></i> Humidity
+            </p>
+            <p class="tile-value"><span id="humidity">94</span>%</p>
+            <div class="meter" style="--v: 94%"><span></span></div>
+          </article>
+
+          <article class="tile glass reveal" style="--i: 3">
+            <p class="tile-label"><i class="fa-solid fa-wind"></i> Wind</p>
+            <p class="tile-value">
+              <span id="windSpeed">17.3</span><small> km/h</small>
+            </p>
+            <p class="tile-note">
+              <i
+                id="windArrow"
+                class="fa-solid fa-location-arrow wind-arrow"
+                style="--deg: 190deg"
+              ></i>
+              <span id="windDir">S</span>
+            </p>
+          </article>
+
+          <article class="tile glass reveal" style="--i: 4">
+            <p class="tile-label">
+              <i class="fa-solid fa-gauge-high"></i> Pressure
+            </p>
+            <p class="tile-value">
+              <span id="pressure">1016</span><small> mb</small>
+            </p>
+            <p class="tile-note">Steady</p>
+          </article>
+
+          <article class="tile glass reveal" style="--i: 5">
+            <p class="tile-label"><i class="fa-solid fa-eye"></i> Visibility</p>
+            <p class="tile-value">
+              <span id="visibility">2</span><small> km</small>
+            </p>
+            <p class="tile-note">Reduced</p>
+          </article>
+
+          <article class="tile glass reveal" style="--i: 6">
+            <p class="tile-label"><i class="fa-solid fa-sun"></i> UV index</p>
+            <p class="tile-value"><span id="uv">0</span></p>
+            <p class="tile-note">Low</p>
+          </article>
+
+          <article class="tile glass reveal" style="--i: 7">
+            <p class="tile-label">
+              <i class="fa-solid fa-cloud"></i> Cloud cover
+            </p>
+            <p class="tile-value"><span id="cloud">100</span>%</p>
+            <div class="meter" style="--v: 100%"><span></span></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ===== 3-day forecast ===== -->
+      <section class="mt-8" aria-labelledby="forecastTitle">
+        <h2 id="forecastTitle" class="section-title reveal" style="--i: 10">
+          3-day forecast
+        </h2>
+        <div id="forecast" class="mt-3 grid gap-4 md:grid-cols-3">
+          <article class="day glass reveal is-today" style="--i: 11">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="text-lg font-semibold">Today</h3>
+                <p class="text-sm opacity-70">28 Nov</p>
+              </div>
+              <img
+                src="https://cdn.weatherapi.com/weather/64x64/day/122.png"
+                alt="Overcast"
+                width="56"
+                height="56"
+              />
+            </div>
+            <p class="mt-3 font-medium">Overcast</p>
+            <div class="flex items-center justify-between text-sm">
+              <span class="opacity-70">5.3°</span>
+              <span class="font-semibold">10.5°</span>
+            </div>
+            <p class="hour-rain mt-3">
+              <i class="fa-solid fa-droplet"></i> 88% chance of rain
+            </p>
+          </article>
+
+          <article class="day glass reveal" style="--i: 12">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="text-lg font-semibold">Sunday</h3>
+                <p class="text-sm opacity-70">29 Nov</p>
+              </div>
+              <img
+                src="https://cdn.weatherapi.com/weather/64x64/day/296.png"
+                alt="Light rain"
+                width="56"
+                height="56"
+              />
+            </div>
+            <p class="mt-3 font-medium">Light rain</p>
+            <div class="flex items-center justify-between text-sm">
+              <span class="opacity-70">5.8°</span>
+              <span class="font-semibold">11.4°</span>
+            </div>
+            <p class="hour-rain mt-3">
+              <i class="fa-solid fa-droplet"></i> 70% chance of rain
+            </p>
+          </article>
+
+          <article class="day glass reveal" style="--i: 13">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="text-lg font-semibold">Monday</h3>
+                <p class="text-sm opacity-70">30 Nov</p>
+              </div>
+              <img
+                src="https://cdn.weatherapi.com/weather/64x64/day/176.png"
+                alt="Patchy rain nearby"
+                width="56"
+                height="56"
+              />
+            </div>
+            <p class="mt-3 font-medium">Patchy rain nearby</p>
+            <div class="flex items-center justify-between text-sm">
+              <span class="opacity-70">6.5°</span>
+              <span class="font-semibold">12.2°</span>
+            </div>
+            <p class="hour-rain mt-3">
+              <i class="fa-solid fa-droplet"></i> 55% chance of rain
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <footer class="mt-10 text-center text-sm opacity-60">
+        Weather data by
+        <a
+          href="https://www.weatherapi.com/"
+          target="_blank"
+          rel="noopener"
+          class="underline underline-offset-4"
+          >WeatherAPI.com</a
+        >
+      </footer>
+    </main>
+
     <script src="js/index.js"></script>
   </body>
 </html>
