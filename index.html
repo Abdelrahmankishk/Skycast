@@ -97,7 +97,7 @@
       </header>
 
       <!-- Error message (shown when the city is not found) -->
-      <p id="errorBox" class="error-box" role="alert">
+      <p id="errorBox" class="error-box hidden" role="alert">
         <i class="fa-solid fa-triangle-exclamation"></i>
         <span id="errorText">City not found. Try another name.</span>
       </p>
@@ -107,125 +107,7 @@
         id="current"
         class="mt-6 grid gap-5 lg:grid-cols-5"
         aria-label="Current weather"
-      >
-        <!-- Hero card -->
-        <article class="hero glass reveal lg:col-span-3" style="--i: 1">
-          <div class="flex items-start justify-between gap-4">
-            <div>
-              <h1
-                class="flex items-center gap-2 text-3xl font-semibold sm:text-4xl"
-              >
-                <i class="fa-solid fa-location-dot text-lg opacity-70"></i>
-                <span id="cityName" class="sk">London</span>
-              </h1>
-              <p id="countryName" class="sk mt-1 opacity-70">United Kingdom</p>
-            </div>
-            <p id="localTime" class="chip sk">
-              <i class="fa-regular fa-clock"></i> Sat, 28 Nov · 21:15
-            </p>
-          </div>
-
-          <div class="mt-6 flex flex-wrap items-center justify-between gap-6">
-            <div>
-              <p class="temp-now">
-                <span id="tempNow" class="sk">10.5</span><sup>°C</sup>
-              </p>
-              <p id="conditionText" class="sk mt-2 text-xl font-medium">
-                Light drizzle
-              </p>
-              <p class="mt-1 opacity-70">
-                Feels like
-                <span id="feelsLike" class="font-semibold">7.9°C</span>
-              </p>
-            </div>
-
-            <div class="icon-stage">
-              <span class="orb"></span>
-              <img
-                id="conditionIcon"
-                class="float-icon"
-                src="https://cdn.weatherapi.com/weather/64x64/night/266.png"
-                alt="Light drizzle"
-                width="64"
-                height="64"
-              />
-            </div>
-          </div>
-
-          <div class="mt-6 flex flex-wrap gap-3">
-            <span class="chip"
-              ><i class="fa-solid fa-arrow-up"></i>
-              <span id="maxTemp">10.5°</span></span
-            >
-            <span class="chip"
-              ><i class="fa-solid fa-arrow-down"></i>
-              <span id="minTemp">5.3°</span></span
-            >
-            <span class="chip"
-              ><i class="fa-solid fa-umbrella"></i>
-              <span id="rainChance">88%</span> chance of rain</span
-            >
-          </div>
-        </article>
-
-        <!-- Stat tiles -->
-        <div class="grid grid-cols-2 gap-4 lg:col-span-2">
-          <article class="tile glass reveal" style="--i: 2">
-            <p class="tile-label">
-              <i class="fa-solid fa-droplet"></i> Humidity
-            </p>
-            <p class="tile-value"><span id="humidity">94</span>%</p>
-            <div class="meter" style="--v: 94%"><span></span></div>
-          </article>
-
-          <article class="tile glass reveal" style="--i: 3">
-            <p class="tile-label"><i class="fa-solid fa-wind"></i> Wind</p>
-            <p class="tile-value">
-              <span id="windSpeed">17.3</span><small> km/h</small>
-            </p>
-            <p class="tile-note">
-              <i
-                id="windArrow"
-                class="fa-solid fa-location-arrow wind-arrow"
-                style="--deg: 190deg"
-              ></i>
-              <span id="windDir">S</span>
-            </p>
-          </article>
-
-          <article class="tile glass reveal" style="--i: 4">
-            <p class="tile-label">
-              <i class="fa-solid fa-gauge-high"></i> Pressure
-            </p>
-            <p class="tile-value">
-              <span id="pressure">1016</span><small> mb</small>
-            </p>
-            <p class="tile-note">Steady</p>
-          </article>
-
-          <article class="tile glass reveal" style="--i: 5">
-            <p class="tile-label"><i class="fa-solid fa-eye"></i> Visibility</p>
-            <p class="tile-value">
-              <span id="visibility">2</span><small> km</small>
-            </p>
-            <p class="tile-note">Reduced</p>
-          </article>
-
-          <article class="tile glass reveal" style="--i: 6">
-            <p class="tile-label"><i class="fa-solid fa-sun"></i> UV index</p>
-            <p class="tile-value"><span id="uv">0</span></p>
-            <p class="tile-note">Low</p>
-          </article>
-
-          <article class="tile glass reveal" style="--i: 7">
-            <p class="tile-label">
-              <i class="fa-solid fa-cloud"></i> Cloud cover
-            </p>
-            <p class="tile-value"><span id="cloud">100</span>%</p>
-            <div class="meter" style="--v: 100%"><span></span></div>
-          </article>
-        </div>
-      </section>
+      ></section>
 
       <!-- ===== 3-day forecast ===== -->
       <section class="mt-8" aria-labelledby="forecastTitle">

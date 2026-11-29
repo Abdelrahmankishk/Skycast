@@ -327,7 +327,6 @@ body[data-mood="storm"] .rain {
 
 /* ===== Error ===== */
 .error-box {
-  display: none;
   align-items: center;
   gap: 0.6rem;
   margin-top: 1rem;
@@ -399,7 +398,7 @@ body[data-mood="storm"] .rain {
 .temp-now sup {
   font-size: 0.32em;
   font-weight: 500;
-  margin: 0.35em 0 0 0.1em;
+  margin: 1.35em 0 0 0.5em;
 }
 
 .icon-stage {
