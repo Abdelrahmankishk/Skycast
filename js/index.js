@@ -1,6 +1,7 @@
 const errorBox = document.getElementById("errorBox");
 const currentSec = document.getElementById("current");
 const forecastSec = document.getElementById("forecast");
+const forecastFullSection = document.getElementById("forecastSection");
 const dataMood = document.body;
 const MOODS = {
   storm: [1087, 1273, 1276, 1279, 1282],
@@ -45,6 +46,9 @@ async function getWeather(location = "Alexandria") {
     let weatherLocation = data.location;
     let weatherForecase = data.forecast.forecastday;
 
+    forecastFullSection.classList.remove("hidden");
+    currentSec.classList.remove("hidden");
+
     dataMood.setAttribute(
       "data-mood",
       getMood(weatherCurrent.condition.code, weatherCurrent.is_day),
@@ -56,6 +60,8 @@ async function getWeather(location = "Alexandria") {
     );
     await displayForecast(weatherForecase);
   } catch (e) {
+    forecastFullSection.classList.add("hidden");
+    currentSec.classList.add("hidden");
     errorBox.classList.remove("hidden");
   }
 }

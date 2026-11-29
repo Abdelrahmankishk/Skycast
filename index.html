@@ -98,8 +98,13 @@
 
       <!-- Error message (shown when the city is not found) -->
       <p id="errorBox" class="error-box hidden" role="alert">
-        <i class="fa-solid fa-triangle-exclamation"></i>
-        <span id="errorText">City not found. Try another name.</span>
+        <span class="error-icon" aria-hidden="true">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+        </span>
+        <span class="error-body">
+          <span class="error-eyebrow">Weather alert</span>
+          <span id="errorText">City not found. Try another name.</span>
+        </span>
       </p>
 
       <!-- ===== Current weather + details ===== -->
@@ -110,7 +115,11 @@
       ></section>
 
       <!-- ===== 3-day forecast ===== -->
-      <section class="mt-8" aria-labelledby="forecastTitle">
+      <section
+        id="forecastSection"
+        class="mt-8"
+        aria-labelledby="forecastTitle"
+      >
         <h2 id="forecastTitle" class="section-title reveal" style="--i: 10">
           3-day forecast
         </h2>
