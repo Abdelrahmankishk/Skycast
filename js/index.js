@@ -33,7 +33,7 @@ searchInput.addEventListener("input", function () {
   if (searchInput.value === "") {
     getWeather();
   } else {
-    getWeather(getWeather(searchInput.value));
+    getWeather(searchInput.value);
   }
 });
 clearBtn.addEventListener("click", function () {
