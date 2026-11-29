@@ -19,6 +19,11 @@ const MOODS = {
 };
 let searchInput = document.getElementById("searchInput");
 const clearBtn = document.getElementById("clearBtn");
+const searchBox = document.getElementById("searchBox");
+const suggestionsList = document.getElementById("suggestions");
+const API_KEY = "c8920dceb1f94daab10213511262711";
+let suggestTimer;
+let suggestController;
 
 (function () {
   getWeather();
@@ -35,11 +40,74 @@ clearBtn.addEventListener("click", function () {
   getWeather();
 });
 
+// ===== City suggestions (WeatherAPI search endpoint) =====
+searchInput.addEventListener("input", function () {
+  const query = searchInput.value.trim();
+  clearTimeout(suggestTimer);
+  if (query.length < 2) {
+    closeSuggestions();
+    return;
+  }
+  suggestTimer = setTimeout(function () {
+    fetchSuggestions(query);
+  }, 300);
+});
+clearBtn.addEventListener("click", closeSuggestions);
+suggestionsList.addEventListener("click", function (e) {
+  const btn = e.target.closest(".suggestion");
+  if (!btn) return;
+  searchInput.value = btn.dataset.name;
+  closeSuggestions();
+  getWeather(btn.dataset.coords);
+});
+document.addEventListener("click", function (e) {
+  if (!searchBox.contains(e.target)) closeSuggestions();
+});
+
+async function fetchSuggestions(query) {
+  if (suggestController) suggestController.abort();
+  suggestController = new AbortController();
+  try {
+    let response = await fetch(
+      `https://api.weatherapi.com/v1/search.json?key=${API_KEY}&q=${encodeURIComponent(query)}`,
+      { signal: suggestController.signal },
+    );
+    displaySuggestions(await response.json());
+  } catch (e) {
+    if (e.name !== "AbortError") closeSuggestions();
+  }
+}
+
+function displaySuggestions(places) {
+  if (!Array.isArray(places) || places.length === 0) {
+    closeSuggestions();
+    return;
+  }
+  let box = ``;
+  for (let i = 0; i < places.length; i++) {
+    box += `
+    <li role="option">
+      <button type="button" class="suggestion" data-name="${places[i].name}" data-coords="${places[i].lat},${places[i].lon}">
+        <i class="fa-solid fa-location-dot"></i>
+        <span>${places[i].name} <small>${places[i].region ? places[i].region + ", " : ""}${places[i].country}</small></span>
+      </button>
+    </li>`;
+  }
+  suggestionsList.innerHTML = box;
+  searchBox.classList.add("is-open");
+  searchInput.setAttribute("aria-expanded", "true");
+}
+
+function closeSuggestions() {
+  searchBox.classList.remove("is-open");
+  searchInput.setAttribute("aria-expanded", "false");
+}
+
 async function getWeather(location = "Alexandria") {
   try {
     errorBox.classList.add("hidden");
     let response = await fetch(
-      `https://api.weatherapi.com/v1/forecast.json?key=c8920dceb1f94daab10213511262711&q=${location}&days=3`,
+      `https://api.weatherapi.com/v1/forecast.json?key=${API_KEY}&q=${location}&days=3`,
     );
     let data = await response.json();
     let weatherCurrent = data.current;
