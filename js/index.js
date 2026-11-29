@@ -1,3 +1,4 @@
+"use strict";
 const errorBox = document.getElementById("errorBox");
 const currentSec = document.getElementById("current");
 const forecastSec = document.getElementById("forecast");
