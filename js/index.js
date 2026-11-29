@@ -1,10 +1,24 @@
 const errorBox = document.getElementById("errorBox");
 const currentSec = document.getElementById("current");
+const forecastSec = document.getElementById("forecast");
+const MOODS = {
+  storm: [1087, 1273, 1276, 1279, 1282],
+  snow: [
+    1066, 1069, 1114, 1117, 1204, 1207, 1210, 1213, 1216, 1219, 1222, 1225,
+    1237, 1249, 1252, 1255, 1258, 1261, 1264,
+  ],
+  rain: [
+    1063, 1072, 1150, 1153, 1168, 1171, 1180, 1183, 1186, 1189, 1192, 1195,
+    1198, 1201, 1240, 1243, 1246,
+  ],
+  mist: [1030, 1135, 1147],
+  cloudy: [1006, 1009],
+  clear: [1000, 1003],
+};
 getWeather();
-
-var weatherLocation;
-var weatherForecase;
-var weatherCurrent;
+let weatherCurrent;
+let weatherLocation;
+let weatherForecase;
 async function getWeather(location = "Alexandria") {
   try {
     let response = await fetch(
@@ -14,17 +28,15 @@ async function getWeather(location = "Alexandria") {
     weatherCurrent = data.current;
     weatherLocation = data.location;
     weatherForecase = data.forecast.forecastday;
-    weatherForecase = console.log(
-      weatherCurrent,
-      weatherForecase,
-      weatherLocation,
-    );
-    displayCurrent(
+    console.log(weatherForecase);
+    await displayCurrent(
       weatherLocation,
       weatherCurrent,
       formatLocalTime(weatherLocation?.localtime),
     );
+    await displayForecast(weatherForecase);
   } catch (e) {
+    alert(e);
     errorBox.classList.remove("hidden");
   }
 }
@@ -172,4 +184,92 @@ function formatLocalTime(localtime) {
   }).format(date);
 
   return `${weekday}, ${dayMonth} · ${time}`;
+}
+
+function displayForecast(forecast) {
+  let box = ``;
+  for (let i = 0; i < forecast.length; i++) {
+    box += `
+    <article class="day glass reveal is-today" style="--i: 11">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="text-lg font-semibold">${getDayOrToday(forecast[i].date)}</h3>
+                <p class="text-sm opacity-70">${formatDayMonth(forecast[i].date)}</p>
+              </div>
+              <img
+                src="${forecast[i].day.condition.icon}"
+                alt="${forecast[i].day.condition.text}"
+                width="56"
+                height="56"
+              />
+            </div>
+            <p class="mt-3 font-medium">${forecast[i].day.condition.text}</p>
+            <div class="flex items-center justify-between text-sm">
+              <span class="opacity-70">${forecast[i].day.mintemp_c}°</span>
+              <span class="font-semibold">${forecast[i].day.maxtemp_c}°</span>
+            </div>
+            <p class="hour-rain mt-3">
+              <i class="fa-solid fa-droplet"></i> ${forecast[i].day.daily_chance_of_rain}% chance of rain
+            </p>
+          </article>
+    `;
+  }
+  forecastSec.innerHTML = box;
+}
+function getDayOrToday(dateStr) {
+  if (!dateStr || typeof dateStr !== "string") {
+    return "";
+  }
+
+  const parts = dateStr.trim().split("-");
+  if (parts.length !== 3) {
+    return "";
+  }
+
+  const year = Number(parts[0]);
+  const month = Number(parts[1]);
+  const day = Number(parts[2]);
+
+  // Construct as a local calendar date to avoid UTC midnight shifting the day
+  const target = new Date(year, month - 1, day);
+  if (Number.isNaN(target.getTime())) {
+    return "";
+  }
+
+  const now = new Date();
+  const isToday =
+    target.getFullYear() === now.getFullYear() &&
+    target.getMonth() === now.getMonth() &&
+    target.getDate() === now.getDate();
+
+  if (isToday) {
+    return "Today";
+  }
+
+  return target.toLocaleDateString("en-US", { weekday: "long" });
+}
+function formatDayMonth(dateStr) {
+  if (!dateStr || typeof dateStr !== "string") {
+    return "";
+  }
+
+  const parts = dateStr.trim().split("-");
+  if (parts.length !== 3) {
+    return "";
+  }
+
+  const year = Number(parts[0]);
+  const month = Number(parts[1]);
+  const day = Number(parts[2]);
+
+  // Local calendar date avoids UTC midnight shifting the day across timezones
+  const date = new Date(year, month - 1, day);
+  if (Number.isNaN(date.getTime())) {
+    return "";
+  }
+
+  return new Intl.DateTimeFormat("en-GB", {
+    day: "numeric",
+    month: "short",
+  }).format(date);
 }

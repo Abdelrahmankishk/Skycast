@@ -22,7 +22,7 @@
     <!-- ! Styles.css -->
     <link rel="stylesheet" href="css/styles.css" />
   </head>
-  <body data-mood="night" class="min-h-screen text-slate-100 antialiased">
+  <body data-mood="cloudy" class="min-h-screen text-slate-100 antialiased">
     <!-- Animated sky (mood changes with the weather condition) -->
     <div class="sky" aria-hidden="true">
       <span class="blob blob-1"></span>
@@ -114,76 +114,7 @@
         <h2 id="forecastTitle" class="section-title reveal" style="--i: 10">
           3-day forecast
         </h2>
-        <div id="forecast" class="mt-3 grid gap-4 md:grid-cols-3">
-          <article class="day glass reveal is-today" style="--i: 11">
-            <div class="flex items-center justify-between">
-              <div>
-                <h3 class="text-lg font-semibold">Today</h3>
-                <p class="text-sm opacity-70">28 Nov</p>
-              </div>
-              <img
-                src="https://cdn.weatherapi.com/weather/64x64/day/122.png"
-                alt="Overcast"
-                width="56"
-                height="56"
-              />
-            </div>
-            <p class="mt-3 font-medium">Overcast</p>
-            <div class="flex items-center justify-between text-sm">
-              <span class="opacity-70">5.3°</span>
-              <span class="font-semibold">10.5°</span>
-            </div>
-            <p class="hour-rain mt-3">
-              <i class="fa-solid fa-droplet"></i> 88% chance of rain
-            </p>
-          </article>
-
-          <article class="day glass reveal" style="--i: 12">
-            <div class="flex items-center justify-between">
-              <div>
-                <h3 class="text-lg font-semibold">Sunday</h3>
-                <p class="text-sm opacity-70">29 Nov</p>
-              </div>
-              <img
-                src="https://cdn.weatherapi.com/weather/64x64/day/296.png"
-                alt="Light rain"
-                width="56"
-                height="56"
-              />
-            </div>
-            <p class="mt-3 font-medium">Light rain</p>
-            <div class="flex items-center justify-between text-sm">
-              <span class="opacity-70">5.8°</span>
-              <span class="font-semibold">11.4°</span>
-            </div>
-            <p class="hour-rain mt-3">
-              <i class="fa-solid fa-droplet"></i> 70% chance of rain
-            </p>
-          </article>
-
-          <article class="day glass reveal" style="--i: 13">
-            <div class="flex items-center justify-between">
-              <div>
-                <h3 class="text-lg font-semibold">Monday</h3>
-                <p class="text-sm opacity-70">30 Nov</p>
-              </div>
-              <img
-                src="https://cdn.weatherapi.com/weather/64x64/day/176.png"
-                alt="Patchy rain nearby"
-                width="56"
-                height="56"
-              />
-            </div>
-            <p class="mt-3 font-medium">Patchy rain nearby</p>
-            <div class="flex items-center justify-between text-sm">
-              <span class="opacity-70">6.5°</span>
-              <span class="font-semibold">12.2°</span>
-            </div>
-            <p class="hour-rain mt-3">
-              <i class="fa-solid fa-droplet"></i> 55% chance of rain
-            </p>
-          </article>
-        </div>
+        <div id="forecast" class="mt-3 grid gap-4 md:grid-cols-3"></div>
       </section>
 
       <footer class="mt-10 text-center text-sm opacity-60">
