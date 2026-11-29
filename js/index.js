@@ -1,6 +1,7 @@
 const errorBox = document.getElementById("errorBox");
 const currentSec = document.getElementById("current");
 const forecastSec = document.getElementById("forecast");
+const dataMood = document.body;
 const MOODS = {
   storm: [1087, 1273, 1276, 1279, 1282],
   snow: [
@@ -15,20 +16,39 @@ const MOODS = {
   cloudy: [1006, 1009],
   clear: [1000, 1003],
 };
-getWeather();
-let weatherCurrent;
-let weatherLocation;
-let weatherForecase;
+let searchInput = document.getElementById("searchInput");
+const clearBtn = document.getElementById("clearBtn");
+
+(function () {
+  getWeather();
+})();
+searchInput.addEventListener("input", function () {
+  if (searchInput.value === "") {
+    getWeather();
+  } else {
+    getWeather(getWeather(searchInput.value));
+  }
+});
+clearBtn.addEventListener("click", function () {
+  searchInput.value = "";
+  getWeather();
+});
+
 async function getWeather(location = "Alexandria") {
   try {
+    errorBox.classList.add("hidden");
     let response = await fetch(
       `https://api.weatherapi.com/v1/forecast.json?key=c8920dceb1f94daab10213511262711&q=${location}&days=3`,
     );
     let data = await response.json();
-    weatherCurrent = data.current;
-    weatherLocation = data.location;
-    weatherForecase = data.forecast.forecastday;
-    console.log(weatherForecase);
+    let weatherCurrent = data.current;
+    let weatherLocation = data.location;
+    let weatherForecase = data.forecast.forecastday;
+
+    dataMood.setAttribute(
+      "data-mood",
+      getMood(weatherCurrent.condition.code, weatherCurrent.is_day),
+    );
     await displayCurrent(
       weatherLocation,
       weatherCurrent,
@@ -36,7 +56,6 @@ async function getWeather(location = "Alexandria") {
     );
     await displayForecast(weatherForecase);
   } catch (e) {
-    alert(e);
     errorBox.classList.remove("hidden");
   }
 }
@@ -272,4 +291,13 @@ function formatDayMonth(dateStr) {
     day: "numeric",
     month: "short",
   }).format(date);
+}
+function getMood(code, isDay) {
+  for (const [mood, codes] of Object.entries(MOODS)) {
+    if (codes.includes(code)) {
+      if (mood === "clear") return isDay ? "clear-day" : "clear-night";
+      return mood;
+    }
+  }
+  return isDay ? "clear-day" : "clear-night"; // fallback for unknown codes
 }
